@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>Dashboard | PDF QR Manager</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">PDF</div>
+                <div>
+                    <h2>PDF QR Manager</h2>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <a href="#overview" class="nav-link active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#documents" class="nav-link">
+                    <span>▤</span> Documents
+                </a>
+
+                <a href="#upload" class="nav-link">
+                    <span>↑</span> Upload PDF
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong id="adminUsername">Administrator</strong>
+                        <small>Admin account</small>
+                    </div>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your PDF documents and QR codes.</p>
+                </div>
+
+                <div class="topbar-status">
+                    <span class="status-indicator"></span>
+                    System Online
+                </div>
+            </header>
+
+
+            <!-- Overview -->
+            <section id="overview">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>Your document management summary.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Total Documents</span>
+                        <h2 id="totalDocuments">--</h2>
+                        <small>Uploaded PDF files</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Storage</span>
+                        <h2 id="totalStorage">--</h2>
+                        <small>Storage used</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Account Status</span>
+                        <h2 class="online-text">Active</h2>
+                        <small>Administrator account</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Upload -->
+            <section id="upload" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Upload a Document</h2>
+                    <p>Upload a PDF and generate a QR code for public access.</p>
+                </div>
+
+                <div class="upload-card">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Upload PDF Document</h3>
+
+                    <p>
+                        Select a PDF document from your computer.
+                        A QR code will be generated for sharing.
+                    </p>
+
+                    <input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+
+                    <button type="button" id="selectPdfButton" class="primary-button">
+                        Select PDF
+                    </button>
+
+                    <p id="selectedFileName" class="selected-file-name">
+                        No file selected
+                    </p>
+
+                    <button type="button" id="uploadButton" class="primary-button" disabled>
+                        Upload PDF
+                    </button>
+
+                    <div id="uploadMessage" class="upload-message"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Documents -->
+            <section id="documents" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Uploaded Documents</h2>
+                    <p>Manage your previously uploaded PDF files.</p>
+                </div>
+
+                <div class="table-card">
+
+                    <div class="table-header">
+                        <h3>Recent Documents</h3>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>File Size</th>
+                                    <th>Date Uploaded</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="documentsTable">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No documents loaded yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                PDF QR Manager · Administrator Dashboard
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+
+</body>
+
+</html>

@@ -106,8 +106,20 @@ router.post(
     requireAuth,
     (req, res, next) => {
         upload.single("pdf")(req, res, (error) => {
-            if (error) {
-                const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+            // if (error) {
+                // const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+
+
+                if (error) {
+                    console.error("Multer upload error:", {
+                        message: error.message,
+                        code: error.code,
+                        field: error.field,
+                        stack: error.stack,
+                    });
+
+                    const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+
 
                 return res.status(status).json({
                     success: false,
@@ -213,7 +225,15 @@ router.post(
             });
 
         } catch (error) {
-            console.error("Document upload error:", error);
+            // console.error("Document upload error:", error);
+
+            console.error("Document upload error:", {
+                name: error.name,
+                message: error.message,
+                http_code: error.http_code,
+                code: error.code,
+                stack: error.stack,
+            });
 
             // Remove uploaded Cloudinary assets if the operation failed.
             const cleanupTasks = [];
